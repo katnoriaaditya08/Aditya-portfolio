@@ -1,0 +1,779 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* --- 3D GPU ANIMATION ENGINE & PERFORMANCE ENHANCEMENTS --- */
+
+/* Snowfall Movement */
+@keyframes snowfallDrop {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(20px, 50vh, 0) rotate(180deg);
+  }
+  95% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-10px, 98vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Walking Snowman Traversal */
+@keyframes snowmanWalkLeftToRight {
+  0% {
+    transform: translate3d(-140px, 0, 0) scaleX(1);
+  }
+  48% {
+    transform: translate3d(calc(100vw + 60px), 0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(calc(100vw + 60px), 0, 0) scaleX(-1);
+  }
+  98% {
+    transform: translate3d(-140px, 0, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-140px, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes snowmanWaddle {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(-5deg) translate3d(0, -4px, 0);
+  }
+  75% {
+    transform: rotate(5deg) translate3d(0, -4px, 0);
+  }
+}
+
+/* Spaceship Flight Paths */
+@keyframes spaceshipFly3D {
+  0% {
+    transform: translate3d(-200px, 75vh, 200px) rotate(-12deg) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(115vw, -120px, -100px) rotate(-32deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes sciFiFighterFly {
+  0% {
+    transform: translate3d(115vw, 65vh, 0) rotate(15deg) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-200px, -100px, 0) rotate(25deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ufoPatrol {
+  0% {
+    transform: translate3d(-120px, 15vh, 0) scale(0.85);
+  }
+  50% {
+    transform: translate3d(50vw, 28vh, 0) scale(1.1) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(108vw, 12vh, 0) scale(0.85);
+  }
+}
+
+/* Ocean Life Swimming Animations */
+@keyframes seaTurtleSwim {
+  0% {
+    transform: translate3d(-140px, 60vh, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(50vw, 40vh, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(115vw, 55vh, 0) rotate(6deg);
+  }
+}
+
+@keyframes blueWhaleGlide {
+  0% {
+    transform: translate3d(115vw, 30vh, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-350px, 20vh, 0) scaleX(-1);
+  }
+}
+
+@keyframes clownfishSwim {
+  0% {
+    transform: translate3d(-80px, 0, 0);
+  }
+  50% {
+    transform: translate3d(110vw, -30px, 0);
+  }
+  51% {
+    transform: translate3d(110vw, -30px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-80px, 0, 0) scaleX(-1);
+  }
+}
+
+/* Ocean Bubbles Rising */
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(15px, -100vh, 0) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Realistic Multi-burst Fireworks */
+@keyframes realFireworkExplosion {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.1);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--fx-tx, 0px), var(--fx-ty, 0px), 0) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* CSS Helper Utility Classes */
+.animate-snowfall {
+  animation: snowfallDrop linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-snowman-walk {
+  animation: snowmanWalkLeftToRight 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-snowman-waddle {
+  animation: snowmanWaddle 0.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-3d-spaceship {
+  animation: spaceshipFly3D 12s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scifi-fighter {
+  animation: sciFiFighterFly 14s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ufo-patrol {
+  animation: ufoPatrol 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sea-turtle {
+  animation: seaTurtleSwim 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blue-whale {
+  animation: blueWhaleGlide 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-clownfish {
+  animation: clownfishSwim 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bubble-float {
+  animation: bubbleRise linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-real-firework {
+  animation: realFireworkExplosion 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+@keyframes snowfallDrop {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(20px, 50vh, 0) rotate(180deg);
+  }
+  95% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-10px, 98vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snowmanWalkLeftToRight {
+  0% {
+    transform: translate3d(-140px, 0, 0) scaleX(1);
+  }
+  48% {
+    transform: translate3d(calc(100vw + 60px), 0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(calc(100vw + 60px), 0, 0) scaleX(-1);
+  }
+  98% {
+    transform: translate3d(-140px, 0, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-140px, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes snowmanWaddle {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(-5deg) translate3d(0, -4px, 0);
+  }
+  75% {
+    transform: rotate(5deg) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes spaceshipFly3D {
+  0% {
+    transform: translate3d(-200px, 75vh, 200px) rotate(-12deg) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(115vw, -120px, -100px) rotate(-32deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes sciFiFighterFly {
+  0% {
+    transform: translate3d(115vw, 65vh, 0) rotate(15deg) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-200px, -100px, 0) rotate(25deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ufoPatrol {
+  0% {
+    transform: translate3d(-120px, 15vh, 0) scale(0.85);
+  }
+  50% {
+    transform: translate3d(50vw, 28vh, 0) scale(1.1) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(108vw, 12vh, 0) scale(0.85);
+  }
+}
+
+@keyframes seaTurtleSwim {
+  0% {
+    transform: translate3d(-140px, 60vh, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(50vw, 40vh, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(115vw, 55vh, 0) rotate(6deg);
+  }
+}
+
+@keyframes blueWhaleGlide {
+  0% {
+    transform: translate3d(115vw, 30vh, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-350px, 20vh, 0) scaleX(-1);
+  }
+}
+
+@keyframes clownfishSwim {
+  0% {
+    transform: translate3d(-80px, 0, 0);
+  }
+  50% {
+    transform: translate3d(110vw, -30px, 0);
+  }
+  51% {
+    transform: translate3d(110vw, -30px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-80px, 0, 0) scaleX(-1);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(15px, -100vh, 0) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes realFireworkExplosion {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.1);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--fx-tx, 0px), var(--fx-ty, 0px), 0) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-snowfall {
+  animation: snowfallDrop linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-snowman-walk {
+  animation: snowmanWalkLeftToRight 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-snowman-waddle {
+  animation: snowmanWaddle 0.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-3d-spaceship {
+  animation: spaceshipFly3D 12s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scifi-fighter {
+  animation: sciFiFighterFly 14s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ufo-patrol {
+  animation: ufoPatrol 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sea-turtle {
+  animation: seaTurtleSwim 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blue-whale {
+  animation: blueWhaleGlide 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-clownfish {
+  animation: clownfishSwim 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bubble-float {
+  animation: bubbleRise linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-real-firework {
+  animation: realFireworkExplosion 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+/* --- 3D GPU ANIMATION ENGINE & PERFORMANCE ENHANCEMENTS --- */
+
+/* Instant Falling Snow Movement */
+@keyframes snowfallDrop {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(20px, 50vh, 0) rotate(180deg);
+  }
+  95% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-10px, 98vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Walking Santa Snowman Traversal */
+@keyframes snowmanWalkLeftToRight {
+  0% {
+    transform: translate3d(-140px, 0, 0) scaleX(1);
+  }
+  48% {
+    transform: translate3d(calc(100vw + 60px), 0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(calc(100vw + 60px), 0, 0) scaleX(-1);
+  }
+  98% {
+    transform: translate3d(-140px, 0, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-140px, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes snowmanWaddle {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(-5deg) translate3d(0, -4px, 0);
+  }
+  75% {
+    transform: rotate(5deg) translate3d(0, -4px, 0);
+  }
+}
+
+/* Spaceship Flight Paths */
+@keyframes spaceshipFly3D {
+  0% {
+    transform: translate3d(-200px, 75vh, 200px) rotate(-12deg) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(115vw, -120px, -100px) rotate(-32deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes sciFiFighterFly {
+  0% {
+    transform: translate3d(115vw, 65vh, 0) rotate(15deg) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-200px, -100px, 0) rotate(25deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ufoPatrol {
+  0% {
+    transform: translate3d(-120px, 15vh, 0) scale(0.85);
+  }
+  50% {
+    transform: translate3d(50vw, 28vh, 0) scale(1.1) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(108vw, 12vh, 0) scale(0.85);
+  }
+}
+
+/* Ocean Life Swimming Animations */
+@keyframes seaTurtleSwim {
+  0% {
+    transform: translate3d(-140px, 60vh, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(50vw, 40vh, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(115vw, 55vh, 0) rotate(6deg);
+  }
+}
+
+@keyframes blueWhaleGlide {
+  0% {
+    transform: translate3d(115vw, 30vh, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-350px, 20vh, 0) scaleX(-1);
+  }
+}
+
+@keyframes clownfishSwim {
+  0% {
+    transform: translate3d(-80px, 0, 0);
+  }
+  50% {
+    transform: translate3d(110vw, -30px, 0);
+  }
+  51% {
+    transform: translate3d(110vw, -30px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-80px, 0, 0) scaleX(-1);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(15px, -100vh, 0) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes realFireworkExplosion {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.1);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--fx-tx, 0px), var(--fx-ty, 0px), 0) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* CSS Helper Utility Classes */
+.animate-snowfall {
+  animation: snowfallDrop linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-snowman-walk {
+  animation: snowmanWalkLeftToRight 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-snowman-waddle {
+  animation: snowmanWaddle 0.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-3d-spaceship {
+  animation: spaceshipFly3D 12s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scifi-fighter {
+  animation: sciFiFighterFly 14s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-ufo-patrol {
+  animation: ufoPatrol 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sea-turtle {
+  animation: seaTurtleSwim 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blue-whale {
+  animation: blueWhaleGlide 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-clownfish {
+  animation: clownfishSwim 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bubble-float {
+  animation: bubbleRise linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-real-firework {
+  animation: realFireworkExplosion 1.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
